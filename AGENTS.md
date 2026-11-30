@@ -8,7 +8,7 @@ It uses DuckDB to query the progressive set intersection specified by a path.
 - Work on a branch. Never commit directly to `main`.
 - Do not write credentials, personal data, personal paths, private host names or
   sensitive record-level examples. Use placeholders and aggregate evidence.
-- Do not push, publish, force-push or add a remote without user authorization.
+- Do not push, publish, force-push or add a remote without user authorization. When the user says "PR it" or runs `/prit`, that is authorization to push the current branch, open a PR, merge it and delete the merged branch (see `docs/prit.md`). It does not cover other branches, force-push or a new remote.
 - Write in Simplified Technical English.
 - User instructions take precedence. When sources conflict, use this order:
   user instructions, this file, `docs/design/`, the named plan, domain documentation
