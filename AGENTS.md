@@ -26,6 +26,12 @@ It uses DuckDB to query the progressive set intersection specified by a path.
   [ralph-looper](https://github.com/dullroar/ralph-looper). Account for their layout,
   plan format, generated indexes, worktree rules, and validation commands in the change.
 
+<!-- BEGIN SHARED IMPLEMENTATION RULE -->
+## Implementation rule
+
+Before planning or changing code, confirm the need and trace the callers and data. Choose a solution in this order: existing repository code, standard library or platform features, installed dependencies, then a small complete implementation. Justify each new dependency, abstraction or option with a current requirement. Remove obsolete code when the contract permits it. Preserve security, accessibility, validation, error handling, correctness and effective tests.
+<!-- END SHARED IMPLEMENTATION RULE -->
+
 ## Load context in this order
 
 1. Read this file.
@@ -52,6 +58,10 @@ It uses DuckDB to query the progressive set intersection specified by a path.
 Edit the documentation index by hand. Run `python3 scripts/build_indexes.py` to
 update the generated indexes, including the design index. Do not edit generated
 sections by hand.
+
+## Test maintenance
+
+Follow [test and gate maintenance](memory/test-ci-coverage.md) when changing fixtures, assertions or the full verification gate.
 
 ## Planned work
 

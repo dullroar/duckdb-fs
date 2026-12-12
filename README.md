@@ -118,3 +118,7 @@ ralph-looper --repo "$PWD" --plan ralphify --agent codex --jobs 1
 ```
 
 See [docs/design/](docs/design/README.md) for the constraints and non-goals.
+
+## Acknowledgement
+
+Some ideas here were taken from [Ponytail](https://github.com/DietrichGebert/ponytail) with great gratitude.
