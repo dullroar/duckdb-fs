@@ -1,6 +1,6 @@
 ---
 id: 02-reuse
-status: pending
+status: done
 depends_on: [01-baseline]
 touches:
   - "plans/test-ci-coverage/records/assertions.md"
@@ -15,7 +15,7 @@ touches:
 lane: none
 gate: "test -s plans/test-ci-coverage/records/assertions.md && test -s plans/test-ci-coverage/records/reuse.md && python3 scripts/plan_preflight.py --all"
 requirements: [R2]
-evidence: ""
+evidence: "No code or assertions retired. Six paired focused experiments saved 120 CSV header reads, with no timing gain after order reversed; direct parse cost ~2.5 ms baseline. Path-only experiment returned stale metadata on rewrite and deletion. Keep private data snapshots, constructor validation and separate coverage boundaries under the measured no-change clause."
 ---
 
 # Reuse metadata and consolidate equivalent assertions
