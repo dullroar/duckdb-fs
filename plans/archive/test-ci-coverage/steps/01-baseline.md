@@ -1,13 +1,13 @@
 ---
 id: 01-baseline
-status: pending
+status: done
 depends_on: []
 touches:
   - "plans/test-ci-coverage/records/baseline.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/baseline.md && python3 scripts/plan_preflight.py --all"
 requirements: [R1]
-evidence: ""
+evidence: "Exact main 8b31fa6: 57 native IDs and 80 subtests, one opt-in native skip. Cold and two warm Docker gates each passed 56 core and one real mount. GitHub exact main run 49005979161 passed required check, controls and docker. Profile found ~2.5 ms total Python CSV header parsing and ~0.4 s across 15 independent DuckDB connection/view setups."
 ---
 
 # Measure the complete current gate

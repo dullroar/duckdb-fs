@@ -1,13 +1,13 @@
 ---
 id: 04-verify
-status: pending
+status: done
 depends_on: [03-guidance]
 touches:
   - "plans/test-ci-coverage/records/verification.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/verification.md && python3 scripts/plan_preflight.py --all && git diff --check && bash scripts/test_docker.sh"
 requirements: [R4]
-evidence: ""
+evidence: "Three paired native and Docker gates passed with the same 57 IDs and 80 native subtests. Each Docker run passed 56 core tests and the real mount with zero skips. Retained freshness tests detected the scratch regression. Exact PR #11 candidate 739a288 passed check, controls and docker, including both PR range scans. Record-bearing local Docker gate passed before archival."
 ---
 
 # Prove coverage and pipeline parity
