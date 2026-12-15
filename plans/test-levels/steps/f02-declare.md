@@ -1,6 +1,6 @@
 ---
 id: f02-declare
-status: pending
+status: done
 depends_on: [f01-audit]
 touches:
   - test-levels.toml
@@ -12,9 +12,9 @@ touches:
 lane: none
 requirements: [R2]
 gate: test -s test-levels.toml && python3 tests/test_levels_parity.py && grep -q '^exclusive = true' test-levels.toml && ((grep -q '^result: pass$' plans/test-levels/records/audit.md && grep -q '^ids-equal: yes$' plans/test-levels/records/audit.md) || (grep -q '^result: fail (ids not read)$' plans/test-levels/records/audit.md && grep -q '^ids: none$' plans/test-levels/records/declare.md && grep -q '^ids-reason: .' plans/test-levels/records/declare.md)) && grep -q '^validator: ok$' plans/test-levels/records/declare.md && grep -q '^full-level: passed$' plans/test-levels/records/declare.md && (grep -q '^ids-equal-to-audit: yes$' plans/test-levels/records/declare.md || (grep -q '^ids: none$' plans/test-levels/records/declare.md && grep -q '^ids-reason: .' plans/test-levels/records/declare.md)) && grep -q '^verdict: fresh$' plans/test-levels/records/declare.md && grep -Eq '^runner-commit: [0-9a-f]{40}$' plans/test-levels/records/declare.md && grep -q '^regression: ' plans/test-levels/records/declare.md && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude cli-default
+claimed_at: "2026-12-15T16:40:12Z"
+evidence: gate passed 2026-12-15 at tree 6bed88c04bbc (driver-verified)
 ---
 
 # Declare the levels, fix the report if needed and check the head
@@ -58,4 +58,16 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+Declared at commit `ae70c9d` (test-levels.toml and tests/test_levels_parity.py). Commands run:
+
+- `python3 tests/test_levels_parity.py`: OK (6 tests).
+- `python3 -I <runner>/lib/levels.py validate test-levels.toml`: `levels: ok`.
+- `python3 -I <runner>/lib/checkpoint.py check . test-levels <scratch>/rt/test-levels HEAD --level full`: `CHECK PASSED`, 39.1 s.
+- `python3 -I <runner>/lib/evidence.py status ...`: `verdict fresh`.
+- `python3 scripts/plan_preflight.py plans/test-levels` and `python3 scripts/build_indexes.py --check`: pass.
+
+Skipped checks:
+
+- Host run of `uv run --offline --locked pytest -m 'not integration'`: Bash refused `uv`. Risk: a fast regression level may exist. Next: run it on the host and time it.
+- Audit run again: not run. The suite has two pytest calls, so the step rule "No IDs from one log" applies: no script change, `ids: none`, audit record kept.
+- Hosted CI on the exact head: not run here. Next: pull request checks.
