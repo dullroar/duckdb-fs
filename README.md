@@ -55,10 +55,11 @@ normal recovery command; `fusermount3 -uz` is the deliberate lazy-unmount fallba
 summary corpus and ignores zero-byte details CSVs, which the extractor intentionally
 emits when a suite has no detail failures.
 
-The file set, size, and modification times are captured at mount. If GX rewrites a
-source CSV, the mount reports an I/O error for subsequent catalog/evidence access;
-remount it to establish a new corpus. Do not run GX against an output tree while it
-is mounted.
+Each CSV needs a unique file name within its collection, even across subdirectories.
+At mount time the catalog records the selected files, their sizes and modification
+times. If a recorded file disappears or either value changes, later checks report
+an I/O error. These checks miss new files and edits that preserve both values.
+Stop the mount before running GX and remount to pick up new results.
 
 Summary facets are `status` (`PASS`, `FAIL`, or `ERROR`), `table`, `column`,
 `expectation_type`, `severity`, `test_category`, `result_type`, `rule_kind`,
@@ -108,15 +109,10 @@ uses AppArmor, the script also sets `apparmor=unconfined` for the mount containe
 so it can mount the filesystem. Both containers and the test image tag are
 removed after the run.
 
-## Run the Ralph plan
+## Project documents
 
-With `ralph-looper` installed, run from the repository root:
-
-```bash
-ralph-looper --repo "$PWD" --plan ralphify --status
-ralph-looper --repo "$PWD" --plan ralphify --agent codex --jobs 1
-```
-
+The [migration plan](plans/archive/ralphify/plan.md) is archived.
+See the [plan index](plans/AGENTS.md) for active work.
 See [docs/design/](docs/design/README.md) for the constraints and non-goals.
 
 ## Acknowledgement
